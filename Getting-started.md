@@ -74,7 +74,7 @@ Known Issues
 There are likely some additional commands in SQL scripts that will fail when running in a transaction but aren't on [Microsoft's list of commands not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) such as "sp_fulltext_database". These need identified and handled on as case by case basis. In the mean time you can add a comment in your SQL script with one of the reserved words like this to force the script to run in nontransactional mode.
 
 ```sql
-     --ALTER DATABASE
+     --NOTRANSACTION
 ```
 
 Notes
