@@ -35,7 +35,7 @@ Logs to usd_AppliedDatabaseTestDataScript
 AliaSQL.exe TestData .\sqlexpress ./scripts  
 ```
 
-Logs (but does not execute) all scripts in Create and Update folders that have not yet been ran - expects database to already exist. This adds the usd_AppliedDatabaseScript table and a record of all scripts to an existing database.
+Logs (but does not execute) all scripts in Create and Update folders that have not yet been ran - expects database to already exist. This adds the usd_AppliedDatabaseScript table and a record of all scripts to an existing database. This is useful when you have an existing database that you want to bring into change management without running all of your current scripts against it. 
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Baseline .\sqlexpress ./scripts  
@@ -43,15 +43,35 @@ AliaSQL.exe Baseline .\sqlexpress ./scripts
 
 Operation
 ------------
+It is recommended to prefix your scripts with numbers to ensure the run order (0001-AddTestTable.sql, 0002-AddSecondTable.sql).
+
+In Create mode each script in the Create folder that hasn't already been ran will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
+
+In Update mode each script in the Create folder and Update folder that haven't already been ran will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run.  
+
+In Rebuild mode the target database will be dropped, recreated, then the Create and Update commands will run.
+
+In TestData mode each script in the TestData folder that hasn't already been ran will be executed. After it executes, a log entry will be made to the usd_AppliedDatabaseTestDataScript table with the script name and date it was run. Generally these scripts are for local development and would contain test data not for production.
+
+In Baseline mode each script in the Create folder and Update that haven't already been ran will be logged to the usd_AppliedDatabaseScript table with the script name and date it was run. The scripts will not execute. If you have an existing database that you created scripts from and want to use it with AliaSQL this mode is useful to "catch up" the existing database by logging that all scripts have already been applied. 
+
 AliaSQL runs the SQL scripts in a transaction by default. If a script contains commands that are [not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) it will run script in separate transactions separated by the GO keyword. 
  
+Known Issues
+----------
+There are likely some additional commands in SQL scripts that will fail when running in a transaction but aren't on [Microsoft's list of commands not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) such as "sp_fulltext_database". These need identified and handled on as case by case basis. In the mean time you can add a comment in your SQL script with one of the reserved words like this to force the script to run in nontransactional mode.
+
+```sql
+     --ALTER DATABASE
+```
+
 Notes
 ----------
+I posted some details on why I did this on my office blog at http://sharpcoders.org/post/Introducing-DatabaseDeployer
+
 The sample code has Psake set up to build the code, run the (limited) unit tests, create the nuget package, and zip it all up.  This is designed to work with Visual Studio 2013 and SQL Server 2012. It should work against SQL Server 2008 and will compile against older Visual Studio versions with a change in the /p:VisualStudioVersion= setting in default.ps1.
 
-I posted some details on why I did this on our office blog at http://sharpcoders.org/post/Introducing-DatabaseDeployer
-
-I like to create a console application in my solution that contains the Create/Update/Seed folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ericdc1/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
+I like to create a console application in my solution that contains the Create/Update/Seed folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ericdc1/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package (AliaSQL.KickStarter) that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
 
 There is an example database console application with sample scripts available in the source. It includes helper batch files to Rebuild, Update, and populate Test Data to the Demo database.  
 
