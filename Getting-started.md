@@ -41,6 +41,16 @@ Logs to usd_AppliedDatabaseScript
 AliaSQL.exe Baseline .\sqlexpress ./scripts  
 ```
 
+Kickstarter
+-------------
+It is recommended to start with the AliaSQL Kickstarter that creates the Create, Update, and TestData folders and provides the Visual Studio runner, create an empty C# console app then install AliaSQL.Kickstarter from the package manager console:
+
+Here is an example of a Kickstarter project
+<img src="https://raw.github.com/ericdc1/AliaSQL/master/images/vs-tree.PNG">
+
+Here is what the Visual Studio runner looks like
+<img src="https://raw.github.com/ericdc1/AliaSQL/master/images/vs-console.PNG">
+
 Operation
 ------------
 It is recommended to prefix your scripts with numbers to ensure the run order (0001-AddTestTable.sql, 0002-AddSecondTable.sql).
