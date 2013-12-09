@@ -1,1 +1,1 @@
-Welcome to the AliaSQL wiki!
+Welcome to the AliaSQL wiki. Check out the [[Getting Started]] page. 
