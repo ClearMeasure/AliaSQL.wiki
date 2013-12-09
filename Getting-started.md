@@ -43,7 +43,7 @@ AliaSQL.exe Baseline .\sqlexpress ./scripts
 
 Operation
 ------------
-AliaSQL runs the SQL scripts in a transaction by default. If a script contains commands that are not [supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) it will run script in separate transactions separated by the GO keyword. 
+AliaSQL runs the SQL scripts in a transaction by default. If a script contains commands that are [not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) it will run script in separate transactions separated by the GO keyword. 
  
 Notes
 ----------
