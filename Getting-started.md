@@ -86,3 +86,5 @@ I like to create a console application in my solution that contains the Create/U
 There is an example database console application with sample scripts available in the source. It includes helper batch files to Rebuild, Update, and populate Test Data to the Demo database.  
 
 There is also a database diff batch file that will compare the Demo database against the current set of Create and Update scripts and will generate a .sql file with the schema changes. Redgate SQL Compare is the better choice but this is free using SQLPackage.exe that comes with SQL Server Express. 
+
+We have a demo project with AliaSQL, ASP.Net MVC, some sample scripts, and even a boring video showing its usage here: https://github.com/ericdc1/AliaSQL-Demo
