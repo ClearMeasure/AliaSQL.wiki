@@ -2,7 +2,7 @@ Check out the [[Getting Started]] page for usage instructions.
 
 I posted some details on why I did this on my office blog at http://sharpcoders.org/post/Introducing-AliaSQL
 
-AliaSQL has its roots in [Tarantino](https://github.com/HeadspringLabs/Tarantino) Lifted from the original Tarantino documentation, here is the problem that Database Change Management is attempting to solve:
+AliaSQL has its roots in [Tarantino](https://github.com/HeadspringLabs/Tarantino). Lifted from the original Tarantino documentation, here is the problem that Database Change Management is attempting to solve:
 
 - Most significant business applications rely on at least one relational database for persisting data
 - As new features are developed, database schema changes are often necessary – i.e. new tables, columns, views, and stored procedures
