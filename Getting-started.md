@@ -8,37 +8,37 @@ It depends on having a database scripts folder with these 3 folders:
 Example usage:
 --------------------
 ```dos
-AliaSQL.exe [Action] [Database Server] [Scripts path] 
+AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path] 
 ```
 
 Create database and run all scripts in Create folder.
 Logs to usd_AppliedDatabaseScript
 ```dos
-AliaSQL.exe Create .\sqlexpress ./scripts  
+AliaSQL.exe Create .\sqlexpress Demo ./scripts  
 ```
 
 Run all scripts in Create and Update folders that have not yet been ran. If target database does not already exist it will be created. 
 Logs to usd_AppliedDatabaseScript
 ```dos
-AliaSQL.exe Update .\sqlexpress ./scripts  
+AliaSQL.exe Update .\sqlexpress Demo ./scripts  
 ```
 
 Drop and recreate database then run all scripts in Create and Update folders.
 Logs to usd_AppliedDatabaseScript
 ```dos
-AliaSQL.exe Rebuild .\sqlexpress ./scripts  
+AliaSQL.exe Rebuild .\sqlexpress Demo ./scripts  
 ```
 
 Run all scripts in TestData folder that have not yet been ran - expects target database to already exist.
 Logs to usd_AppliedDatabaseTestDataScript
 ```dos
-AliaSQL.exe TestData .\sqlexpress ./scripts  
+AliaSQL.exe TestData .\sqlexpress Demo ./scripts  
 ```
 
 Logs (but does not execute) all scripts in Create and Update folders that have not yet been ran - expects database to already exist. This adds the usd_AppliedDatabaseScript table and a record of all scripts to an existing database. This is useful when you have an existing database that you want to bring into change management without running all of your current scripts against it. 
 Logs to usd_AppliedDatabaseScript
 ```dos
-AliaSQL.exe Baseline .\sqlexpress ./scripts  
+AliaSQL.exe Baseline .\sqlexpress Demo ./scripts  
 ```
 
 Kickstarter
