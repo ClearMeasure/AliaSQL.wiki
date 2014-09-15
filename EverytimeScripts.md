@@ -2,7 +2,7 @@
 
 _Concepts here borrowed from https://github.com/chucknorris/roundhouse/wiki/Anytimescripts_
 
-Everytime scripts are scripts that are run anytime they have changes. That means RH automatically detects new files and changes in files and runs when it finds changes.  
+Everytime scripts are scripts that are run anytime they have changes. That means AliaSQL automatically detects new files and changes in files and runs when it finds changes.  
 
 
 ## How should I structure my scripts?
