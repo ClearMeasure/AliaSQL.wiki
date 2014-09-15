@@ -1,8 +1,9 @@
 AliaSQL is a command line tool for database deployments
 
-It depends on having a database scripts folder with these 3 folders:
+It depends on having a database scripts folder with these 4 folders:
 - Create
 - Update
+- Everytime
 - TestData
 
 Example usage:
@@ -12,12 +13,14 @@ AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path]
 ```
 
 Create database and run all scripts in Create folder.
+Runs all new scripts and changed scripts in Everytime folder. 
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Create .\sqlexpress Demo ./scripts  
 ```
 
 Run all scripts in Create and Update folders that have not yet been ran. If target database does not already exist it will be created. 
+Runs all scripts in Everytime folder. 
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Update .\sqlexpress Demo ./scripts  
@@ -55,11 +58,15 @@ Here is what the Visual Studio runner looks like
 
 Operation
 ------------
-It is recommended to prefix your scripts with numbers to ensure the run order (0001-AddTestTable.sql, 0002-AddSecondTable.sql).
+It is recommended to prefix your scripts with numbers to ensure the run order (0001-AddTestTable.sql, 0002-AddSecondTable.sql). You can nest folders in the Create, Update, and Everytime folders if you want to organize your scripts in some way. 
 
-In Create mode each script in the Create folder that hasn't already been ran will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
+Create and Update scripts are for tables, constraints, etc which are altered via a series of transitions from one instruction to the next. You create the table with script #1 and add a column in script #2. 
 
-In Update mode each script in the Create folder and Update folder that haven't already been ran will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run.  
+Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. 
+
+In Create mode, each script in the Create folder and Everytime folders will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
+
+In Update mode each script in the Create folder, Update folder, and Everytime that haven't already been ran will be executed. Changed scripts in the Everytime folder will also be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run.  
 
 In Rebuild mode the target database will be dropped, recreated, then the Create and Update commands will run.
 
