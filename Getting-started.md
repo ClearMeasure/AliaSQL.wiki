@@ -50,11 +50,11 @@ It is recommended to start with the AliaSQL Kickstarter that creates the Create,
 
 Here is an example of a Kickstarter project
 
-<img src="https://raw.github.com/ericdc1/AliaSQL/master/images/vs-tree.png">
+<img src="https://raw.github.com/ClearMeasure/AliaSQL/master/images/vs-tree.png">
 
 Here is what the Visual Studio runner looks like
 
-<img src="https://raw.github.com/ericdc1/AliaSQL/master/images/vs-runner.png">
+<img src="https://raw.github.com/ClearMeasure/AliaSQL/master/images/vs-runner.png">
 
 Operation
 ------------
@@ -88,7 +88,7 @@ Notes
 ----------
 The sample code has Psake set up to build the code, run the (limited) unit tests, create the nuget package, and zip it all up.  This is designed to work with Visual Studio 2013 and SQL Server 2012. It should work against SQL Server 2008 and will compile against older Visual Studio versions with a change in the /p:VisualStudioVersion= setting in default.ps1.
 
-I like to create a console application in my solution that contains the Create/Update/Seed folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ericdc1/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package (AliaSQL.KickStarter) that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
+I like to create a console application in my solution that contains the Create/Update/Seed folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ClearMeasure/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package (AliaSQL.KickStarter) that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
 
 There is an example database console application with sample scripts available in the source. It includes helper batch files to Rebuild, Update, and populate Test Data to the Demo database.  
 
