@@ -62,7 +62,7 @@ It is recommended to prefix your scripts with numbers to ensure the run order (0
 
 Create and Update scripts are for tables, constraints, etc which are altered via a series of transitions from one instruction to the next. You create the table with script #1 and add a column in script #2. 
 
-Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. [See some suggestions for creating Everytime scripts.](EverytimeScripts)
+Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. [See some suggestions for creating Everytime scripts.](Everytime-Scripts)
 
 In Create mode, each script in the Create folder and Everytime folders will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
 
