@@ -1,5 +1,3 @@
-## C# Runner
-
 AliaSQL.Core provides a way to run AliaSQL from C# code. There are 4 methods to facilitate this.   
 
 ### To update or create the database use the **UpdateDatabase** method.
