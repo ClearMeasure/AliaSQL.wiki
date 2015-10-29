@@ -1,4 +1,6 @@
-AliaSQL.Core provides a way to run AliaSQL from C# code. There are 4 methods to facilitate this.   
+AliaSQL.Core provides a way to run AliaSQL from C# code. There are 4 methods to facilitate this.  
+
+**This is currently in beta and can be downloaded via Nuget at https://www.nuget.org/packages/AliaSQL.Core/**
 
 ### To update or create the database use the **UpdateDatabase** method.
 
