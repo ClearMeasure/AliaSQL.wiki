@@ -4,6 +4,7 @@ It depends on having a database scripts folder with these 4 folders:
 - Create
 - Update
 - Everytime
+- RunAlways
 - TestData
 
 Example usage:
@@ -14,19 +15,23 @@ AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path]
 
 Create database and run all scripts in Create folder.
 Runs all new scripts and changed scripts in Everytime folder. 
+Runs all scripts in RunAlways folder.
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Create .\sqlexpress Demo ./scripts  
 ```
 
 Run all scripts in Create and Update folders that have not yet been ran. If target database does not already exist it will be created. 
-Runs all scripts in Everytime folder. 
+Runs all scripts in Everytime folder that have not yet been ran or have been modified.
+Runs all scripts in RunAlways folder.
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Update .\sqlexpress Demo ./scripts  
 ```
 
 Drop and recreate database then run all scripts in Create and Update folders.
+Runs all scripts in Everytime folder.
+Runs all scripts in RunAlways folder.
 Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Rebuild .\sqlexpress Demo ./scripts  
@@ -62,11 +67,13 @@ It is recommended to prefix your scripts with numbers to ensure the run order (0
 
 Create and Update scripts are for tables, constraints, etc which are altered via a series of transitions from one instruction to the next. You create the table with script #1 and add a column in script #2. 
 
-Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. [See some suggestions for creating Everytime scripts.](Everytime-Scripts)
+Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. New or modified scripts in this folder will run every time. [See some suggestions for creating Everytime scripts.](Everytime-Scripts)
+
+RunAlways scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. These run every time even if the files don't change. 
 
 In Create mode, each script in the Create folder and Everytime folders will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
 
-In Update mode each script in the Create folder, Update folder, and Everytime that haven't already been ran will be executed. Changed scripts in the Everytime folder will also be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run.  
+In Update mode each script in the Create folder, Update folder, RunAlways, and Everytime that haven't already been ran will be executed. Changed scripts in the Everytime folder will also be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run.  
 
 In Rebuild mode the target database will be dropped, recreated, then the Create and Update commands will run.
 
@@ -88,7 +95,7 @@ Notes
 ----------
 The sample code has Psake set up to build the code, run the (limited) unit tests, create the nuget package, and zip it all up.  This is designed to work with Visual Studio 2013 and SQL Server 2012. It should work against SQL Server 2008 and will compile against older Visual Studio versions with a change in the /p:VisualStudioVersion= setting in default.ps1.
 
-I like to create a console application in my solution that contains the Create/Update/Seed folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ClearMeasure/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package (AliaSQL.KickStarter) that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
+I like to create a console application in my solution that contains the Create/Update/TestData folders and a simple program to execute AliaSQL.exe from Visual Studio. Here is an example of this https://github.com/ClearMeasure/AliaSQL/blob/master/source/Database.Demo/Program.cs  There is a Nuget package (AliaSQL.KickStarter) that will set it up with the necessary folders and the program in a (hopefully empty) console application to make this as easy as possible.
 
 There is an example database console application with sample scripts available in the source. It includes helper batch files to Rebuild, Update, and populate Test Data to the Demo database.  
 
