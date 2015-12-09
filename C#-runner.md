@@ -55,6 +55,16 @@ Example usage:
      //something
      }
 
+### To get the current database revision number use the **DatabaseVersion** method.
+
+     int DatabaseVersion(string connectionString);
+
+ - Returns database version representing the number of scripts that have been ran against the database
+
+Example usage:
+
+        var version = DbUpdater().DatabaseVersion(ConfigurationManager.ConnectionStrings["DemoConnectionString"].ConnectionString)){
+
 ### Recommendations
 
 Add a post build step to your website project to copy your AliaSQL scripts to the website App_Data folder. Here is an example of the post build script:
@@ -62,6 +72,8 @@ Add a post build step to your website project to copy your AliaSQL scripts to th
      md "$(SolutionDir)Website\App_Data"
      md "$(SolutionDir)Website\App_Data\scripts"
      xcopy /y /e "$(SolutionDir)Demo\scripts\*.*" "$(SolutionDir)Demo.Website\App_Data\scripts"
+
+If you intend to use this in Azure there are some additional hoops because App_Data is in a different location. I discovered a way to handle this if anyone is interested. Submit an issue and I will explain it in detail. 
 
 It is possible to these methods in a control panel section of your application and decide when to run the scripts. You may want to run this on App_Start to create the initial database using something like this:
 
