@@ -10,7 +10,7 @@ It depends on having a database scripts folder with these 4 folders:
 Example usage:
 --------------------
 ```dos
-AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path] 
+AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path] [Username] [Password]
 ```
 
 Create database and run all scripts in Create folder.
