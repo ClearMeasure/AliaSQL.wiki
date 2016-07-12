@@ -5,7 +5,7 @@ It depends on having a database scripts folder with these 4 folders:
 - Update
 - Everytime
 - RunAlways
-- TestData
+- TestData (_optional, required for TestData action_)
 
 Example usage:
 --------------------
@@ -13,38 +13,51 @@ Example usage:
 AliaSQL.exe [Action] [Database Server] [DatabaseName] [Scripts path] [Username] [Password]
 ```
 
-Create database and run all scripts in Create folder.
-Runs all new scripts and changed scripts in Everytime folder. 
-Runs all scripts in RunAlways folder.
-Logs to usd_AppliedDatabaseScript
+### Create Action
+
+- Creates database and runs all scripts in `Create` folder.
+- Runs all new scripts and changed scripts in `Everytime` folder. 
+- Runs all scripts in `RunAlways` folder.
+- Logs to `usd_AppliedDatabaseScript`
 ```dos
 AliaSQL.exe Create .\sqlexpress Demo ./scripts  
 ```
 
-Run all scripts in Create and Update folders that have not yet been ran. If target database does not already exist it will be created. 
-Runs all scripts in Everytime folder that have not yet been ran or have been modified.
-Runs all scripts in RunAlways folder.
-Logs to usd_AppliedDatabaseScript
+### Update Action
+
+- Run all scripts in `Create` and `Update` folders that have not yet been ran. If target database does not already exist it will be created. 
+- Runs all scripts in `Everytime` folder that have not yet been ran or have been modified.
+- Runs all scripts in `RunAlways` folder.
+- Logs to `usd_AppliedDatabaseScript`
 ```dos
 AliaSQL.exe Update .\sqlexpress Demo ./scripts  
 ```
 
-Drop and recreate database then run all scripts in Create and Update folders.
-Runs all scripts in Everytime folder.
-Runs all scripts in RunAlways folder.
-Logs to usd_AppliedDatabaseScript
+### Rebuild Action 
+
+- Drops and recreates database then runs all scripts in `Create` and `Update` folders.
+- Runs all scripts in `Everytime` folder.
+- Runs all scripts in `RunAlways` folder.
+- Logs to `usd_AppliedDatabaseScript`
 ```dos
 AliaSQL.exe Rebuild .\sqlexpress Demo ./scripts  
 ```
 
-Run all scripts in TestData folder that have not yet been ran - expects target database to already exist.
-Logs to usd_AppliedDatabaseTestDataScript
+### TestData Action
+
+- Run all scripts in `TestData` folder that have not yet been ran - expects target database to already exist.
+- Logs to `usd_AppliedDatabaseTestDataScript`
 ```dos
 AliaSQL.exe TestData .\sqlexpress Demo ./scripts  
 ```
 
-Logs (but does not execute) all scripts in Create and Update folders that have not yet been ran - expects database to already exist. This adds the usd_AppliedDatabaseScript table and a record of all scripts to an existing database. This is useful when you have an existing database that you want to bring into change management without running all of your current scripts against it. 
-Logs to usd_AppliedDatabaseScript
+### Baseline Action
+
+This is useful when you have an existing database that you want to bring into change management without running all of your current scripts against it. 
+
+- Logs (but does not execute) all scripts in `Create` and `Update` folders that have not yet been ran - expects database to already exist. 
+- Adds the `usd_AppliedDatabaseScript` table and a record of all scripts to an existing database. 
+- Logs to usd_AppliedDatabaseScript
 ```dos
 AliaSQL.exe Baseline .\sqlexpress Demo ./scripts  
 ```
