@@ -78,11 +78,21 @@ Operation
 ------------
 It is recommended to prefix your scripts with numbers to ensure the run order (0001-AddTestTable.sql, 0002-AddSecondTable.sql). You can nest folders in the Create, Update, and Everytime folders if you want to organize your scripts in some way. 
 
+### Create and Update Folders
+
 Create and Update scripts are for tables, constraints, etc which are altered via a series of transitions from one instruction to the next. You create the table with script #1 and add a column in script #2. 
 
-Everytime scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises. New or modified scripts in this folder will run every time. [See some suggestions for creating Everytime scripts.](Everytime-Scripts)
+### Everytime and RunAlways Folders
 
-RunAlways scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. These run every time even if the files don't change. 
+Both Everytime and RunAlways scripts are for views/functions/stored procedures which are more similar to your client application code. This allows you to treat them like source code and edit them over time. You create a stored procedure in script #1 and edit that same script over time as the need arises.
+
+**Differences between Everytime and RunAlways**
+
+AliaSQL keeps track of the contents of scripts in the Everytime folder. New or modified scripts in this folder will run every time. [See some suggestions for creating Everytime scripts.](Everytime-Scripts)
+
+Scripts in the RunAlways folder are run every time _even if the files don't change_. 
+
+### Modes (aka Actions)
 
 In Create mode, each script in the Create folder and Everytime folders will be executed. After it executes, a log entry is made to the usd_AppliedDatabaseScript table with the script name and date it was run. 
 
@@ -94,10 +104,13 @@ In TestData mode each script in the TestData folder that hasn't already been ran
 
 In Baseline mode each script in the Create folder and Update that haven't already been ran will be logged to the usd_AppliedDatabaseScript table with the script name and date it was run. The scripts will not execute. If you have an existing database that you created scripts from and want to use it with AliaSQL this mode is useful to "catch up" the existing database by logging that all scripts have already been applied. 
 
+Transaction Support
+----------
+
 AliaSQL runs the SQL scripts in a transaction by default. If a script contains commands that are [not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) it will run script in separate transactions separated by the GO keyword. 
  
-Known Issues
-----------
+### Known Issues
+
 There are likely some additional commands in SQL scripts that will fail when running in a transaction but aren't on [Microsoft's list of commands not supported in transactions](http://msdn.microsoft.com/en-us/library/ms191544.aspx) such as "sp_fulltext_database". These need identified and handled on as case by case basis. In the mean time you can add a comment in your SQL script with one of the reserved words like this to force the script to run in nontransactional mode.
 
 ```sql
